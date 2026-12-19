@@ -1,0 +1,6 @@
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.0';
+const db=createClient('https://stkhsfxtmeeiepxnzgym.supabase.co','sb_publishable_FKxLA2wuSeEauCYWFx3vJA_mjJ7Az6X');
+const links=[...document.querySelectorAll('a[href="account.html"]')].filter(a=>a.textContent.trim()==='Log In / Register');
+let n=0;
+async function refresh(){const seq=++n;const {data:{session}}=await db.auth.getSession();if(seq!==n)return;for(const linksItem of links){linksItem.textContent=session?'My Account':'Log In / Register';linksItem.parentElement.querySelector('[data-admin-link]')?.remove()}if(!session)return;const {data,error}=await db.from('offbeat_admin_users').select('user_id').eq('user_id',session.user.id).maybeSingle();if(seq!==n||error||!data)return;for(const a of links){const link=document.createElement('a');link.href='workspace.html';link.textContent='Admin Hub';link.dataset.adminLink='true';link.style.color='#c5a36b';link.style.fontWeight='700';a.after(link)}}
+db.auth.onAuthStateChange(()=>setTimeout(refresh,0));refresh();
