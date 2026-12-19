@@ -4,7 +4,7 @@ const categories={"drinkware":"Tumblers & Drinkware","glass":"Glass","crystal":"
 const root=document.querySelector('[data-gallery]');
 if(root){
  const filter=root.dataset.gallery, category=new URLSearchParams(location.search).get('service');
- let q=db.from('offbeat_gallery_photos').select('photo_path,title,category,description').eq('published',true).order('created_at',{ascending:false});
+ let q=db.from('offbeat_gallery_photos').select('photo_path,title,category,description').eq('published',true).order('created_at',{ascending:true}).order('id',{ascending:true});
  if(filter==='featured')q=q.eq('featured',true).limit(6);
  if(filter==='service'){if(!categories[category])q=q.eq('category','__none__');else q=q.eq('category',category);}
  const {data,error}=await q;
